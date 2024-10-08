@@ -4,14 +4,14 @@ Esta classe abstrata define a interface e comportamento básico de um movimento 
 ### [**MoveType.cs:**](https://github.com/raulaugusto/ChessGame/blob/master/ChessLogic/MoveType.cs)
 1. A enumeração MoveType representa os tipos de movimentos em um jogo de xadrez.
 
-2. Membros da Enumeração:
+2. **Membros da Enumeração:**
 
- -   Normal: Indica um movimento padrão.
- -   EnPassaint: Descreve o movimento de captura especial para peões.
- -   CastleKS: Refere-se ao roque pequeno (lado do rei).
- -   CastleQS: Refere-se ao roque grande (lado da dama).
- -   DoublePawn: Descreve o movimento inicial duplo de um peão.
- -   Promotion: Refere-se à promoção de um peão ao chegar à oitava fileira.
+ -   **Normal:** Indica um movimento padrão.
+ -   **EnPassaint:** Descreve o movimento de captura especial para peões.
+ -   **CastleKS:** Refere-se ao roque pequeno (lado do rei).
+ -   **CastleQS:** Refere-se ao roque grande (lado da dama).
+ -   **DoublePawn:** Descreve o movimento inicial duplo de um peão.
+ -   **Promotion:** Refere-se à promoção de um peão ao chegar à oitava fileira.
 ### [**NormalMove.cs:**](https://github.com/raulaugusto/ChessGame/blob/master/ChessLogic/Moves/NormalMove.cs)
 Implementa um movimento básico, em que uma peça é movida de uma posição para outra sem regras especiais.
 
@@ -19,9 +19,9 @@ Implementa um movimento básico, em que uma peça é movida de uma posição par
 
 ### [**Pawn.cs:**](https://github.com/raulaugusto/ChessGame/edit/master/ChessLogic/Pieces/Pawn.cs)
 
-1. Visão geral da classe: Explicação sobre o comportamento do peão, que avança apenas para frente e captura na diagonal, além de permitir o movimento de duas casas na sua primeira jogada.
+1. **Visão geral da classe:** Explicação sobre o comportamento do peão, que avança apenas para frente e captura na diagonal, além de permitir o movimento de duas casas na sua primeira jogada.
 
-2. Propriedades e métodos:
+2. **Propriedades e métodos:**
 
  -   **Type:** Define o tipo da peça como Pawn (peão).
  -   **Color:** Define a cor do jogador (branco ou preto) a quem a peça pertence.
@@ -95,3 +95,22 @@ Implementa um movimento básico, em que uma peça é movida de uma posição par
 3. **Roque:** Há um método comentado que mostra como o roque pelo lado da rainha seria implementado. Esse método está parcialmente implementado e poderia ser ativado ou expandido.
 
 # **Implementação do Tabuleiro**
+
+### [**Board.cs:**](https://github.com/raulaugusto/ChessGame/edit/master/ChessLogic/Board.cs)
+
+1. **Visão geral da classe:** A classe Board representa o tabuleiro de xadrez e suas operações, como o gerenciamento das peças e suas posições.
+
+2. **Indexadores:**
+
+    Permitem acessar ou definir uma peça no tabuleiro usando coordenadas de linha e coluna ou uma instância da classe Position.
+
+3. **Métodos:**
+
+ -   **Initial():** Configura o tabuleiro com a posição inicial das peças.
+ -  **AddStartPieces():** Método privado que posiciona as peças no tabuleiro conforme as regras de xadrez.
+ -   **isInside():** Verifica se uma posição está dentro dos limites do tabuleiro.
+ -   **isEmpty():** Verifica se uma posição está vazia.
+ -   **PiecePositions():** Retorna todas as posições que contêm peças no tabuleiro.
+ -   **PiecePositionsFor():** Retorna todas as posições que contêm peças de um jogador específico.
+ -   **IsInCheck():** Verifica se o jogador está em xeque.
+ -   **Copy():** Cria uma cópia profunda do tabuleiro.
